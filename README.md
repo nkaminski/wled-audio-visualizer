@@ -2,6 +2,8 @@
 
 A standalone real-time debug visualizer for **WLED AudioReactive V2 UDP Sound Sync** (`"00002"`, 44B/40B) built with **Quart**, **Hypercorn**, and **Chart.js 4**.
 
+![WLED AudioReactive Debug Visualizer](docs/screenshot.png)
+
 > **Purpose:** This is primarily an **analysis and debugging tool** for tuning your WLED AudioReactive setup. Use it to see exactly what your device hears so you can dial in **squelch**, **AGC (automatic gain control)**, **gain**, and **microphone** parameters (input level, placement, mic type) with live feedback instead of guesswork. It is not a general-purpose music visualizer.
 
 **Typical tuning workflow**
