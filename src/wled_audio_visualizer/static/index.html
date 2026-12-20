@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WLED AudioReactive Debug Visualizer</title>
+  <link rel="stylesheet" href="/app.css?v=2">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js" defer></script>
+  <script src="/app.js?v=2" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span id="status-pill" class="pill pill-idle">WAITING FOR UDP</span>
+      <h1>WLED AudioReactive Debug Visualizer</h1>
+    </div>
+    <div class="controls">
+      <span id="meta-source" class="meta-chip">UDP :11988</span>
+      <span id="meta-pps" class="meta-chip">0.0 Hz</span>
+      <span id="meta-drops" class="meta-chip">0 drops</span>
+      <button id="btn-pause" type="button" class="btn">Pause</button>
+      <button id="btn-scale" type="button" class="btn">Scale: Auto</button>
+      <button id="btn-reset" type="button" class="btn">Reset Peaks</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>16-Band GEQ FFT Spectrum (<code>fftResult[0..15]</code>)</h2>
+        <span class="subtle">Click legend to toggle peak hold &middot; hover bars for Hz band</span>
+      </div>
+      <div class="chart-box chart-fft"><canvas id="fft-chart"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Realtime Amplitudes &amp; Beat Peaks</h2>
+        <span class="subtle">Left axis: <code>sampleRaw</code> / <code>sampleSmth</code> &middot; Right axis: <code>FFT_Magnitude</code></span>
+      </div>
+      <div class="chart-box chart-scope"><canvas id="scope-chart"></canvas></div>
+    </section>
+
+    <section class="metrics-row">
+      <article class="metric-card">
+        <span class="metric-label">Raw Amplitude (<code>sampleRaw</code>)</span>
+        <strong id="val-raw" class="metric-val val-raw">0.0</strong>
+        <span id="val-raw-max" class="metric-sub">max: 0.0</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Smoothed / AGC (<code>sampleSmth</code>)</span>
+        <strong id="val-smth" class="metric-val val-smth">0.0</strong>
+        <span id="val-smth-max" class="metric-sub">max: 0.0</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Beat / Peak (<code>samplePeak</code>)</span>
+        <strong id="val-peak" class="metric-val val-peak">IDLE</strong>
+        <span id="val-peak-count" class="metric-sub">0 peaks detected</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Major Peak (<code>FFT_MajorPeak</code>)</span>
+        <strong id="val-hz" class="metric-val val-hz">0.0 Hz</strong>
+        <span id="val-note" class="metric-sub">Note: &mdash; | Bin: &mdash;</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">FFT Magnitude (<code>FFT_Magnitude</code>)</span>
+        <strong id="val-mag" class="metric-val val-mag">0.0</strong>
+        <span id="val-extra" class="metric-sub">ZC: 0 | Pressure: 0.00</span>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Raw UDP Sync Packet</h2>
+        <span id="pkt-meta" class="subtle">No packets received yet</span>
+      </div>
+      <div id="hex-dump" class="hex-dump">Waiting for WLED AudioReactive UDP packets...</div>
+    </section>
+  </main>
+</body>
+</html>
