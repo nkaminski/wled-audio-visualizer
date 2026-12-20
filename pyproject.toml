@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wled-audio-visualizer"
+version = "0.1.0"
+description = "Standalone real-time WLED AudioReactive UDP Sound Sync FFT and amplitude debug visualizer"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "quart>=0.19.6",
+    "hypercorn>=0.17.0",
+]
+
+[project.scripts]
+wled-audio-visualizer = "wled_audio_visualizer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wled_audio_visualizer = ["static/*"]
