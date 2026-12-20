@@ -46,7 +46,7 @@ Follow **Home Assistant (`homeassistant/core`)** and **NumPy** style across all 
 4. **Named Module Constants**: Hoist ports, timeouts, struct definitions, and buffer sizes to `UPPER_CASE` module constants.
 5. **Focused, Deduplicated Tests**: Centralize socket/client fixtures in `setUp()` / `asyncSetUp()` with `addCleanup` so individual test methods remain concise and single-purpose.
 
-## 5. Verification Commands
+## 5. Verification Commands & UI Screenshots
 
 Run after every change:
 
@@ -54,3 +54,5 @@ Run after every change:
 uv run python -m unittest discover -s tests -v
 uv run wled-audio-visualizer --help
 ```
+
+- **UI Screenshot Policy**: After every visible UI change (layout, controls, charts, or styling), capture a fresh full-dashboard screenshot against a live UDP stream and update `docs/screenshot.png` so `README.md` stays in sync with the current UI.
