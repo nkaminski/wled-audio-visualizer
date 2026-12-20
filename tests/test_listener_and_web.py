@@ -52,8 +52,8 @@ class TestListenerAndWebVisualizer(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((snap["stats"]["packets_received"], snap["stats"]["dropped_frames"]), (4, 3))
         self.assertEqual(snap["history"][-1]["fft_bins"][0], 200)
 
-    async def test_dashboard_assets_and_reset_endpoint(self) -> None:
-        """Serve strict-CSP static assets and clear telemetry on `POST /api/reset`."""
+    async def test_dashboard_assets_and_snapshot_endpoint(self) -> None:
+        """Serve strict-CSP static assets and return buffered telemetry on `/api/snapshot`."""
         idx = await self.client.get("/")
         css = await self.client.get("/app.css")
         js = await self.client.get("/app.js")
@@ -63,9 +63,9 @@ class TestListenerAndWebVisualizer(unittest.IsolatedAsyncioTestCase):
 
         self._send_udp(counter=1, bin0=180)
         await asyncio.sleep(0.05)
-        rst = await self.client.post("/api/reset")
-        self.assertEqual(rst.status_code, 200)
-        self.assertEqual(self.hub.snapshot()["stats"]["packets_received"], 0)
+        snap = await self.client.get("/api/snapshot")
+        self.assertEqual(snap.status_code, 200)
+        self.assertEqual((await snap.get_json())["stats"]["packets_received"], 1)
 
     async def test_live_websocket_delivers_udp_frame(self) -> None:
         """Push a live UDP WLED packet through `/api/ws` WebSocket in real time."""

@@ -89,15 +89,6 @@ class AudioTelemetryHub:
         """Remove a subscriber queue on client disconnect."""
         self._subscribers.discard(queue)
 
-    def reset_stats(self) -> None:
-        """Clear accumulated packet counters, drops, and frame history."""
-        self._history.clear()
-        self._arrival_times.clear()
-        self._last_counters.clear()
-        self._packets_received = 0
-        self._invalid_packets = 0
-        self._dropped_frames = 0
-
     def snapshot(self) -> dict[str, Any]:
         """Return static bin metadata, link stats, and buffered waveform history."""
         now = time.monotonic()

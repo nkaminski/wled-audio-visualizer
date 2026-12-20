@@ -14,7 +14,7 @@ This document defines the architecture, protocol invariants, coding standards, a
 | --- | --- |
 | `src/wled_audio_visualizer/protocol.py` | WLED V2 (`00002`, 44B/40B) binary struct codecs, 16-bin GEQ Hz table (`FFT_BIN_SPECS`), non-finite float sanitization, and pitch/bin helpers. |
 | `src/wled_audio_visualizer/listener.py` | Async IPv4 multicast (`239.0.0.1:11988`) / unicast UDP listener, `AudioTelemetryHub` ring buffer, PPS calculation, `frameCounter` drop tracking, and non-blocking subscriber fan-out. |
-| `src/wled_audio_visualizer/web_ui.py` | Quart application serving static Chart.js assets, `/api/snapshot`, `/api/reset`, and `/api/ws` (WebSocket) with strict CSP headers. |
+| `src/wled_audio_visualizer/web_ui.py` | Quart application serving static Chart.js assets, `/api/snapshot`, and `/api/ws` (WebSocket) with strict CSP headers. |
 | `src/wled_audio_visualizer/cli.py` | CLI argument parser and Hypercorn ASGI entrypoint. |
 | `src/wled_audio_visualizer/static/` | Externalized `index.html`, `app.css`, and Chart.js `app.js` dashboard assets. |
 | `tests/test_protocol.py` | V2 binary codec, float sanitization, and frequency/pitch unit tests. |

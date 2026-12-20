@@ -46,12 +46,6 @@ def create_app(hub: AudioTelemetryHub) -> Quart:
         """Return static FFT bin metadata, link metrics, and buffered frame history."""
         return jsonify(hub.snapshot())
 
-    @app.post("/api/reset")
-    async def reset() -> Response:
-        """Clear accumulated packet counters, drop counts, and frame history."""
-        hub.reset_stats()
-        return jsonify({"ok": True})
-
     @app.websocket("/api/ws")
     async def stream_ws() -> None:
         """Push live decoded WLED V2 frames immediately over WebSocket."""

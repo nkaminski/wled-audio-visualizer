@@ -38,6 +38,7 @@
           type: "line",
           label: "Peak Hold",
           data: peakHold,
+          backgroundColor: "#f8fafc",
           borderColor: "#f8fafc",
           borderWidth: 0,
           pointStyle: "rect",
@@ -168,19 +169,6 @@
     el("btn-scale").textContent = autoScale ? "Scale: Auto" : "Scale: 0-255";
     scopeChart.options.scales.y.max = autoScale ? undefined : 255;
     scopeChart.update("none");
-  });
-
-  el("btn-reset").addEventListener("click", async () => {
-    peakHold.fill(0);
-    rawSeries.fill(null);
-    smthSeries.fill(null);
-    magSeries.fill(null);
-    peakSeries.fill(null);
-    maxRaw = 0;
-    maxSmth = 0;
-    totalPeaks = 0;
-    dirty = true;
-    await fetch("/api/reset", { method: "POST" });
   });
 
   function connectWs() {
